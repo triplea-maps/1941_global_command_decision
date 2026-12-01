@@ -1,15 +1,37 @@
 <?xml version="1.0"?>
 <!DOCTYPE game SYSTEM "game.dtd">
 <game>
-	<info name="1941 Global Command Decision" version="1.280"/>
+	<info name="1941 Global Command Decision" version="1.285"/>
 	<loader javaClass="games.strategy.triplea.TripleA"/>
 	<triplea minimumVersion="2.7.14848"/>
 	<diceSides value="6"/>
 <!-- TODO
-
 Change to 6 turn years, instead of 4 turn years, affects Tech & Winter, as games last 21ish rounds
 Reduce Industry PU output by -2pu
 
+* Germany 3x Bunkers Atlantic coast & Gibraltar scripted from start
+* Britain 3x Bunkers Gibraltar scripted from start
+* USSR	Khanty-Mansiysk west Industry-Hvy
+* USSR	Khanty-Mansiysk added east 3pu, was 0pu (+3pu)
+* USSR	Siberia south added 3pu (+3pu)
+
+
+v285
+* Shrunk all Submarine, Destroyer, Cruiser, & Convoy icons now compare better to the bigger ships
+
+* Germany Fixed Armor-Hvy Tech, now T3+, was T2+
+* Germany HQ-Army removed from Vyborg as had 6x HQ-Army, max is 5
+* Japan	SZ 005A & B are now USSR (+2pu), was Japan (-2pu)
+* Japan	Hiroshima now 5pu & Industry-Lgt, was 7pu & Industry-Med (-4pu)
+* USA - N.California 7pu Industry-Med, was a 9pu Industry-Hvy (-4pu) Better represents US ship production on west cost
+* USA - S.California 7pu Industry-Med, was a 9pu Industry-Hvy (-4pu) Better represents US ship production on west cost
+
+* USSR	SZ 005A & B now USSR (+2pu), was Japan (-2pu) (+2pu)
+* USSR	Siberia ground units moved to Komi (nearer Germany)
+* USSR	Siberia north 3pu, was 9pu & Industry-Hvy (-15pu)
+* USSR	Yakutia 7pu Industry-Med, was 3pu (+11pu)
+
+* Added 900 placements for units to reduce overflow
 
 v280
 / * Tooltip correction Kamikaze-Plane This desperate tactic will only become available when the Home Islands are under threat! (Thanks to @cybergroover)
@@ -224,6 +246,15 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 	<element name="Pennsylvania"/>
 </variable>
 
+<variable name="All-WinterTT-no-asia">	<!-- 7 -->
+	<element name="Anadyr"/>
+	<element name="Gizhiga"/>
+	<element name="Khabarovsk"/>
+	<element name="Koryak"/>
+	<element name="Magadan"/>
+	<element name="Kamchatka"/>
+	<element name="Uelen"/>
+</variable>
 
 <variable name="All-WinterTT">	<!-- xx -->
 	<element name="$All-WinterTT-forest$"/>		<!-- xx -->
@@ -231,6 +262,7 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 	<element name="$All-WinterTT-mountains$"/>	<!-- xx -->
 	<element name="$All-WinterTT-tundra$"/>		<!-- x -->
 	<element name="$All-WinterTT-urban$"/>		<!-- x -->
+	<element name="$All-WinterTT-no-asia$"/>	<!-- 7 doubles up on some TT, but thats OK -->
 </variable>
 
 
@@ -269,20 +301,15 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 	<element name="Vyborg"/>
 </variable>
 
-<variable name="SubmarineSZ">	<!-- 11+5 doubled 102, 104, 105, 108, 118 Random SZ for German submarines -->
+<variable name="SubmarineSZ">	<!-- 11 Random SZ for German submarines. Note doubling up on SZ only overwrites NOT doubles up, was 102, 104, 105, 108, 118 -->
 	<element name="091 A Sea Zone"/>
-	<element name="102 Sea Zone"/>
 	<element name="102 Sea Zone"/>
 	<element name="103 Sea Zone"/>
 	<element name="104 Sea Zone"/>
-	<element name="104 Sea Zone"/>
-	<element name="105 Sea Zone"/>
 	<element name="105 Sea Zone"/>
 	<element name="107 Sea Zone"/>
 	<element name="108 Sea Zone"/>
-	<element name="108 Sea Zone"/>
 	<element name="117 Sea Zone"/>
-	<element name="118 Sea Zone"/>
 	<element name="118 Sea Zone"/>
 	<element name="122 Sea Zone"/>
 	<element name="123 Sea Zone"/>
@@ -475,7 +502,7 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 -->
 </variable>
 
-<variable name="All-Submarine">			<!-- 10 -->
+<variable name="All-Submarine">			<!-- 3 -->
 	<element name="HQ-Submarine"/>
 	<element name="Submarine"/>
 	<element name="Submarine-Adv"/>
@@ -1964,7 +1991,6 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 	<connection t1="090 Sea Zone" t2="091 A Sea Zone"/>
 	<connection t1="090 Sea Zone" t2="091 B Sea Zone"/>
 	<connection t1="090 Sea Zone" t2="102 Sea Zone"/>
-	<connection t1="090 Sea Zone" t2="102 Sea Zone"/>
 	<connection t1="090 Sea Zone" t2="103 Sea Zone"/>
 	<connection t1="091 A Sea Zone" t2="091 B Sea Zone"/>
 	<connection t1="091 A Sea Zone" t2="092 Sea Zone"/>
@@ -2109,7 +2135,6 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 	<connection t1="101 C Sea Zone" t2="Bahamas"/>
 	<connection t1="101 C Sea Zone" t2="Bermuda"/>
 	<connection t1="102 Sea Zone" t2="103 Sea Zone"/>
-	<connection t1="102 Sea Zone" t2="106 Sea Zone"/>
 	<connection t1="102 Sea Zone" t2="106 Sea Zone"/>
 	<connection t1="102 Sea Zone" t2="107 Sea Zone"/>
 	<connection t1="103 Sea Zone" t2="104 Sea Zone"/>
@@ -3400,7 +3425,6 @@ TIMELINE			1942-1Q = Turn 2	1943-1Q = Turn 6	1944-1Q = Turn 10	1945-1Q = Turn 14
 <!-- manually entered wrap TT -->
 	<connection t1="W.Nunavut" t2="Northwest Territories"/>
 	<connection t1="Alberta" t2="Winnipeg"/>
-	<connection t1="Yakutia" t2="Yakutsk"/>
 	<connection t1="Dakota" t2="Montana"/>
 	<connection t1="Dakota" t2="Wyoming"/>
 	<connection t1="Nebraska" t2="Wyoming"/>
@@ -4013,7 +4037,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 
 		<frontierRules name="buyFighter"/>			<!-- new -->
 		<frontierRules name="buyBomber-Tac"/>
-		<frontierRules name="buyBomber-LongR"/>		<!-- new -->
+		<frontierRules name="buyBomber"/>			<!-- new -->
 		<frontierRules name="buyAir-Transport"/>	<!-- new -->
 
 		<frontierRules name="buyIndustry-Hvy"/>		<!-- new -->
@@ -4436,7 +4460,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="008 Sea Zone" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="009 Sea Zone" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>												</attachment>
 <attachment name="territoryAttachment" attachTo="010 A Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
-<attachment name="territoryAttachment" attachTo="010 B Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
+<attachment name="territoryAttachment" attachTo="010 B Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="2"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="011 Sea Zone" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>												</attachment>
 <attachment name="territoryAttachment" attachTo="012 Sea Zone" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>												</attachment>
 <attachment name="territoryAttachment" attachTo="013 Sea Zone" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>												</attachment>
@@ -4571,7 +4595,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="100 B Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="100 C Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="100 D Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
-<attachment name="territoryAttachment" attachTo="101 A Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
+<attachment name="territoryAttachment" attachTo="101 A Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="2"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="101 B Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="101 C Sea Zone"	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="blockadeZone" value="true"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="102 Sea Zone"		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>												</attachment>
@@ -4713,7 +4737,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Caracas-Venezuela" 	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="forest"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Castille-Leon" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Cayman Is." 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
-<attachment name="territoryAttachment" attachTo="Cen.California" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="urban"/>	<option name="capital" value="USA"/>	<option name="victoryCity" value="1"/>	</attachment>">
+<attachment name="territoryAttachment" attachTo="Cen.California" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="urban"/>	<option name="capital" value="USA"/>	<option name="victoryCity" value="1"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Cen.Mongolia" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="desert"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Cen.Yugoslavia"		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Ceylon" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="2"/>														</attachment>
@@ -4818,7 +4842,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Helsinki" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="7"/>	<option name="territoryEffect" value="urban"/>	<option name="capital" value="Germany"/>	<option name="victoryCity" value="1"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Herat" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Himalayas" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="0"/>	<option name="territoryEffect" value="impassable"/>	<option name="isImpassable" value="true"/>	</attachment>
-<attachment name="territoryAttachment" attachTo="Hiroshima" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="7"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
+<attachment name="territoryAttachment" attachTo="Hiroshima" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="5"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Hokkaido" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Honduras" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="forest"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Hong Kong-Kwangtung" 	javaClass="TerritoryAttachment" type="territory">	<option name="production" value="5"/>													<option name="territoryEffect" value="no-asia"/>	<option name="capital" value="Pacific-Allies"/>	</attachment>
@@ -4961,7 +4985,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Murmansk" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="forest"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Muscat" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="N.Burma" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="2"/>	<option name="territoryEffect" value="forest"/>	<option name="capital" value="Britain"/></attachment>
-<attachment name="territoryAttachment" attachTo="N.California"			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="urban"/>		</attachment>
+<attachment name="territoryAttachment" attachTo="N.California"			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="7"/>	<option name="territoryEffect" value="urban"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="N.England" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="N.Ireland" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="N.Korea" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="forest"/>		<option name="territoryEffect" value="no-asia"/>	</attachment>
@@ -5065,7 +5089,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Rzhev" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="S. Korea" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="forest"/>		<option name="territoryEffect" value="no-asia"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="S.Australia" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
-<attachment name="territoryAttachment" attachTo="S.California"			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="urban"/>		</attachment>
+<attachment name="territoryAttachment" attachTo="S.California"			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="7"/>	<option name="territoryEffect" value="urban"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="S.Hijaz" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="S.New Zealand" 		javaClass="TerritoryAttachment" type="territory">	<option name="production" value="2"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="S.Quebec" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="forest"/>		</attachment>
@@ -5092,7 +5116,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Shensi" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>													<option name="capital" value="China"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Shetland Is." 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Shikoku" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="5"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
-<attachment name="territoryAttachment" attachTo="Siberia" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="forest"/>		<option name="capital" value="USSR"/>	</attachment>
+<attachment name="territoryAttachment" attachTo="Siberia" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="forest"/>		<option name="capital" value="USSR"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Sicily" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="5"/>	<option name="territoryEffect" value="mountains"/>	</attachment>
 <attachment name="territoryAttachment" attachTo="Sierra Leone" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="forest"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Sikang" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
@@ -5204,7 +5228,7 @@ Politics phase, so that givesBackOriginalTerritories works, but the players do N
 <attachment name="territoryAttachment" attachTo="Wuhan" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Wurttemburg" 			javaClass="TerritoryAttachment" type="territory">	<option name="production" value="9"/>	<option name="territoryEffect" value="urban"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Wyoming" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
-<attachment name="territoryAttachment" attachTo="Yakutia" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>	<option name="territoryEffect" value="forest"/>		</attachment>
+<attachment name="territoryAttachment" attachTo="Yakutia" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="7"/>	<option name="territoryEffect" value="forest"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Yakutsk" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="3"/>														</attachment>
 <attachment name="territoryAttachment" attachTo="Yamalia" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>	<option name="territoryEffect" value="tundra"/>		</attachment>
 <attachment name="territoryAttachment" attachTo="Yanaon" 				javaClass="TerritoryAttachment" type="territory">	<option name="production" value="1"/>														</attachment>
@@ -5444,6 +5468,7 @@ Simulate slower move on a River, costs 1+1=2 to enter, see below			<option name=
 
 		<option name="createsResourcesList" value="-1:PUs"/>
 			<option name="requiresUnits" value="Industry-Hvy"/>
+		<option name="tuv" value="20"/>
 	</attachment>
 
 <!-- Go HQ-Submarine (as Submarine) -->
@@ -6159,7 +6184,7 @@ Simulate slower move on a River, costs 1+1=2 to enter, see below			<option name=
 			<option name="maxRoundsAA" value="1"/>						<!-- # of rounds -->
 				<option name="mayOverStackAA" value="true"/>
 				<option name="typeAA" value="Nuclear_Blast"/>
-				<option name="targetsAA" value="$All-Move1Land$:$All-Move1Land$:$All-Surface$"/>											 
+				<option name="targetsAA" value="$All-Move1Land$:$All-Move2Land$:$All-Surface$"/>											 
 		<option name="createsResourcesList" value="-1:PUs"/>
 			<option name="requiresUnits" value="Industry-Hvy"/>
 		<option name="tuv" value="25"/>
@@ -6305,7 +6330,7 @@ Simulate slower move on a River, costs 1+1=2 to enter, see below			<option name=
 				<option name="mayOverStackAA" value="false"/>	<!-- As isFactory so cannot stack, was true -->
 
 		<option name="isAirBase" value="true"/>
-		<option name="createsResourcesList" value="7:PUs"/>		<!-- linked to GO 1EndTurn RESET PU TO 0 -->
+		<option name="createsResourcesList" value="5:PUs"/>		<!-- linked to GO 1EndTurn RESET PU TO 0 -->
 		<option name="givesMovement" value="1:$All-Move2Land$"/>
 		<option name="givesMovement" value="2:$All-Move1Land$"/>
 	</attachment>
@@ -6370,6 +6395,7 @@ Simulate slower move on a River, costs 1+1=2 to enter, see below			<option name=
 <!-- Go Lend-Lease-Depot -->
 	<attachment name="unitAttachment" attachTo="Lend-Lease-Depot" javaClass="UnitAttachment" type="unitType">
 		<option name="isInfrastructure" value="true"/>
+		<!-- triggers give & takeaway to the correct nations. There is no createsResourcesList -->
 		<option name="destroyedWhenCapturedBy" value="BY:$All-Players$"/>
 		<option name="tuv" value="10"/>
 	</attachment>
@@ -7227,7 +7253,7 @@ foreach does NOT appear to work with changeOwnership
 		<option name="placement" value="Algiers:Industry-Lgt" 	count="1"/>
 		<option name="placement" value="Algiers:Bunker" 		count="2"/>
 			<option name="resource" value="PUs"/>
-			<option name="resourceCount" value="-26"/>	<!-- 16+5+5=26  -->
+			<option name="resourceCount" value="-24"/>	<!-- 16+4+4=24  -->
 		<option name="when" value="before:GermanyPurchase"/>
 	</attachment>
 
@@ -7377,7 +7403,7 @@ foreach does NOT appear to work with changeOwnership
 	<attachment name="conditionAttachment_NationalTheme_USA-AI_Fleet" attachTo="USA" javaClass="RulesAttachment" type="player">
 		<option name="directPresenceTerritories" value="Cen.California" count="1"/>
 		<option name="unitPresence" value="Industry-Hvy" count="1"/>
-		<option name="rounds" value="2:4:8:12:16:20:24"/>	<!-- diff -->
+		<option name="rounds" value="2:4:8:12:16:20:24"/>	<!-- different -->
 	</attachment>
 	<attachment name="triggerAttachment_NationalTheme_USA-AI_Fleet" attachTo="USA" javaClass="TriggerAttachment" type="player">
 		<option name="conditions" value="conditionAttachment_NationalTheme_USA-AI_Fleet"/>
@@ -7506,7 +7532,7 @@ foreach does NOT appear to work with changeOwnership
 	<attachment name="triggerAttachment_Britain_Remove_Inf-Conscript" attachTo="Britain" javaClass="TriggerAttachment" type="player">
 		<option name="conditions" value="conditionAttachment_Britain_OwnHomeTT_Do"/>
 		<option name="productionRule" value="production_Britain:-buyInf-Conscript"/>
-		<option name="when" value="before:BritainCombatMovee"/>
+		<option name="when" value="before:BritainCombatMove"/>
 	</attachment>
 
 
@@ -7638,24 +7664,28 @@ foreach does NOT appear to work with changeOwnership
 
 
 <!-- ======================================= Tech Germany Armor-Hvy ======================================= -->
-<!-- Germany Armor-Hvy T1+ & remove Armor-Lgt -->
+<!-- Germany Armor-Hvy T3+ & remove Armor-Lgt -->
 <attachment name="conditionAttachment_Germany_Research_Armor-Hvy_Success" attachTo="Germany" javaClass="RulesAttachment" type="player">
-	<option name="techs" value="Armor-Hvy." count="1"/>
+	<option name="techs" value="Armor-Hvy." count="1"/>	<!-- list of techs held -->
 </attachment>
 <attachment name="conditionAttachment_Germany_Research_Armor-Hvy_Invert" attachTo="Germany" javaClass="RulesAttachment" type="player">
 	<option name="conditions" value="conditionAttachment_Germany_Research_Armor-Hvy_Success"/>
 	<option name="invert" value="true"/>
 </attachment>
-
-<attachment name="triggerAttachment_Germany_Research_Armor-Hvy_Chance" attachTo="Germany" javaClass="TriggerAttachment" type="player">
-	<option name="conditions" value="conditionAttachment_Germany_Research_Armor-Hvy_Invert"/>	<!-- note Invert on end as starts T1, as rounds not used -->
-	<option name="chance" value="1:3"/>		<!-- 1:3 more chance usually 1:4 -->
-	<option name="chanceIncrementOnFailure" value="1"/>
-	<option name="tech" value="Armor-Hvy."/>
-	<option name="when" value="before:GermanyCombatMove"/>
+<attachment name="conditionAttachment_Germany_Research_Armor-Hvy" attachTo="Germany" javaClass="RulesAttachment" type="player">
+	<option name="conditions" value="conditionAttachment_Germany_Research_Armor-Hvy_Invert"/>
+	<option name="conditions" value="conditionAttachment_Germany_Research_hasIndustry-Hvy"/>	<!-- 1+ Industry-Hvy -->
+	<option name="rounds" value="3-+"/>
 </attachment>
 
-<attachment name="triggerAttachment_Germany_Research_Armor-Hvy" attachTo="Germany" javaClass="TriggerAttachment" type="player">
+<attachment name="triggerAttachment_Germany_Research_Armor-Hvy_Chance" attachTo="Germany" javaClass="TriggerAttachment" type="player">
+	<option name="conditions" value="conditionAttachment_Germany_Research_Armor-Hvy"/>
+	<option name="chance" value="1:3"/>		<!-- 1:3 more chance usually 1:4 -->
+	<option name="chanceIncrementOnFailure" value="1"/>
+	<option name="tech" value="Armor-Hvy."/>	<!-- tech given if true -->
+	<option name="when" value="before:GermanyCombatMove"/>
+</attachment>
+`<attachment name="triggerAttachment_Germany_Research_Armor-Hvy" attachTo="Germany" javaClass="TriggerAttachment" type="player">
 	<option name="conditions" value="conditionAttachment_Germany_Research_Armor-Hvy_Success"/>
 	<option name="productionRule" value="production_Germany:buyArmor-Hvy"/>
 	<option name="productionRule" value="production_Germany:-buyArmor-Lgt"/>
@@ -8411,6 +8441,23 @@ Uses a pseudo ALLIED player=winterp to add/remove a allied unit(Winter unit Snow
 	<option name="when" value="after:winterp1EndTurnNoPU"/>
 </attachment>
 
+<!-- no-asia Clear Winter Snow -->
+<attachment name="triggerAttachment_Clear_Arctic_Winter_no-asia" attachTo="winterp" javaClass="TriggerAttachment" type="player">
+	<option name="conditions" value="conditionAttachment_Arctic_Spring"/>
+	<option name="territories" value="$All-WinterTT-no-asia$"/>
+	<option name="territoryAttachmentName" value="TerritoryAttachment" count="territoryAttachment"/>
+	<option name="territoryProperty" value="territoryEffect" count="-reset-no-asia"/>
+	<option name="when" value="after:winterp1EndTurnNoPU"/>
+</attachment>
+<!-- no-asia Make Winter Snow -->
+<attachment name="triggerAttachment_Make_Arctic_Winter_no-asia" attachTo="winterp" javaClass="TriggerAttachment" type="player">
+	<option name="conditions" value="conditionAttachment_Arctic_Winter"/>
+	<option name="territories" value="$All-WinterTT-no-asia$"/>
+	<option name="territoryAttachmentName" value="TerritoryAttachment" count="territoryAttachment"/>
+	<option name="territoryProperty" value="territoryEffect" count="-reset-no-asia:winter"/>
+	<option name="when" value="after:winterp1EndTurnNoPU"/>
+</attachment>
+
 
 <!-- SeaZone Clear Winter Snow -->
 <attachment name="triggerAttachment_Clear_Arctic_Winter_SeaZone" attachTo="winterp" javaClass="TriggerAttachment" type="player">
@@ -8576,7 +8623,7 @@ Uses a pseudo ALLIED player=winterp to add/remove a allied unit(Winter unit Snow
 		<option name="when" value="after:USA1EndTurn"/>
 		<option name="when" value="after:Pacific-Allies1EndTurn"/>
 		<option name="when" value="after:Spain1EndTurn"/>
-		<option name="when" value="before:Turkey1EndTurn"/>
+		<option name="when" value="after:Turkey1EndTurn"/>
 </attachment>	
 <!-- ============================================= END GO 1EndTurn RESET PU TO 0 =============================================  -->
 
@@ -8770,6 +8817,7 @@ Less shuffling than above, but still not Player friendly
 
 <!-- ======================================= GO Trigger for rulesAttachment ======================================= -->
 <!--
+@@@ Fixes AI placement of Trigger/isAI given factories
 Must also set <option name="placementAnyTerritory" value="true"/> in Go RulesAttachment below
 
 <option name="placementAnyTerritory" value="true"/>
@@ -8790,11 +8838,10 @@ pAT placementAnyTerritory ON/true before Place then OFF/false
 	</attachment>
 
 <!-- ======================================= GO rulesAttachment ======================================= -->
+<!-- Only One rulesAttachment per Player Rule is allowed
 
-<!-- @@@@@ Only One rulesAttachment per Player Rule is allowed -->
-<!--
+@@@ Fixes AI placement of Trigger/isAI given factories
 <property name="Place in Any Territory" value="true" editable="false">		is probably required
-placementAnyTerritory makes the AI place Factories given by isAI/xml, also appears to aid the AI in defending Paris much better 
 -->
 	<attachment foreach="$All-Players$" name="rulesAttachment" attachTo="@All-Players@" javaClass="RulesAttachment" type="player">
 		<option name="placementAnyTerritory" value="true"/>
@@ -8830,8 +8877,8 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<territoryOwner territory="003 A Sea Zone" 	owner="Japan"/>
 	<territoryOwner territory="003 B Sea Zone" 	owner="Japan"/>
 	<territoryOwner territory="004 Sea Zone" 	owner="Japan"/>
-	<territoryOwner territory="005 A Sea Zone" 	owner="Japan"/>
-	<territoryOwner territory="005 B Sea Zone" 	owner="Japan"/>
+	<territoryOwner territory="005 A Sea Zone" 	owner="USSR"/>
+	<territoryOwner territory="005 B Sea Zone" 	owner="USSR"/>
 	<territoryOwner territory="006 A Sea Zone" 	owner="Japan"/>
 	<territoryOwner territory="006 B Sea Zone" 	owner="Japan"/>
 	<territoryOwner territory="006 C Sea Zone" 	owner="Japan"/>
@@ -10115,7 +10162,6 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Vyborg" 					unitType="Artillery" 		quantity="3" owner="Germany"/>
 	<unitPlacement territory="Vyborg" 					unitType="Bomber-Tac" 		quantity="2" owner="Germany"/>
 	<unitPlacement territory="Vyborg" 					unitType="Fighter" 			quantity="1" owner="Germany"/>
-	<unitPlacement territory="Vyborg" 					unitType="HQ-Army" 			quantity="1" owner="Germany"/>
 	<unitPlacement territory="Vyborg" 					unitType="Inf-Elite" 		quantity="2" owner="Germany"/>
 	<unitPlacement territory="Vyborg" 					unitType="Inf-Trained" 		quantity="5" owner="Germany"/>
 
@@ -10224,7 +10270,7 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Chubu" 					unitType="Industry-Lgt" 	quantity="1" owner="Japan"/>
 	<unitPlacement territory="Tokyo" 					unitType="Industry-Hvy" 	quantity="1" owner="Japan"/>
 	<unitPlacement territory="Kyoto-Osaka" 				unitType="Industry-Hvy" 	quantity="1" owner="Japan"/>
-	<unitPlacement territory="Hiroshima" 				unitType="Industry-Med" 	quantity="1" owner="Japan"/>
+	<unitPlacement territory="Hiroshima" 				unitType="Industry-Lgt" 	quantity="1" owner="Japan"/>
 	<unitPlacement territory="Kyushu" 					unitType="Industry-Hvy" 	quantity="1" owner="Japan"/>
 	<unitPlacement territory="Shikoku" 					unitType="Industry-Lgt" 	quantity="1" owner="Japan"/>
 	<unitPlacement territory="Bangkok-Siam" 			unitType="Industry-Lgt" 	quantity="1" owner="Japan"/>
@@ -10432,9 +10478,9 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 
 <!-- ============================================= USA ============================================= -->
 	<unitPlacement territory="Seattle-Washington" 		unitType="Industry-Med" 	quantity="1" owner="USA"/>
-	<unitPlacement territory="N.California"				unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
+	<unitPlacement territory="N.California"				unitType="Industry-Med" 	quantity="1" owner="USA"/>
 	<unitPlacement territory="Cen.California"			unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
-	<unitPlacement territory="S.California"				unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
+	<unitPlacement territory="S.California"				unitType="Industry-Med" 	quantity="1" owner="USA"/>
 	<unitPlacement territory="Michigan-Indiana"			unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
 	<unitPlacement territory="Texas"					unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
 	<unitPlacement territory="New York-New Jersey" 		unitType="Industry-Hvy" 	quantity="1" owner="USA"/>
@@ -10581,8 +10627,8 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Moscow-Cen.Russia" 		unitType="Industry-Hvy" 	quantity="1" owner="USSR"/>
 	<unitPlacement territory="Omsk" 					unitType="Industry-Hvy" 	quantity="1" owner="USSR"/>
 	<unitPlacement territory="Rostov" 					unitType="Industry-Med" 	quantity="1" owner="USSR"/>
-	<unitPlacement territory="Siberia"			 		unitType="Industry-Hvy" 	quantity="1" owner="USSR"/>
 <!--	<unitPlacement territory="Stalingrad-Volga" 		unitType="Industry-Hvy" 	quantity="1" owner="USSR"/>  moved east -->
+	<unitPlacement territory="Yakutia"			 		unitType="Industry-Med" 	quantity="1" owner="USSR"/>
 
 	<unitPlacement territory="Amur" 					unitType="Bunker" 			quantity="2" owner="USSR"/>
 	<unitPlacement territory="Archangelsk"		 		unitType="Bunker" 			quantity="2" owner="USSR"/>
@@ -10593,8 +10639,8 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Moscow-Cen.Russia" 		unitType="Bunker" 			quantity="2" owner="USSR"/>
 	<unitPlacement territory="Omsk" 					unitType="Bunker" 			quantity="2" owner="USSR"/>
 	<unitPlacement territory="Rostov" 					unitType="Bunker" 			quantity="2" owner="USSR"/>
-	<unitPlacement territory="Siberia"			 		unitType="Bunker" 			quantity="2" owner="USSR"/>
 	<unitPlacement territory="Stalingrad-Volga" 		unitType="Bunker" 			quantity="2" owner="USSR"/>
+	<unitPlacement territory="Yakutia"			 		unitType="Bunker" 			quantity="2" owner="USSR"/>
 
 	<unitPlacement territory="Archangelsk"		 		unitType="Lend-Lease-Depot" quantity="8" owner="USSR"/>
 
@@ -10657,6 +10703,7 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Tula" 				 	unitType="Artillery" 		quantity="2" owner="USSR"/>
 	<unitPlacement territory="Tula" 					unitType="Inf-Conscript" 	quantity="6" owner="USSR"/>
 	<unitPlacement territory="Tula" 	 				unitType="Bunker" 			quantity="2" owner="USSR"/>
+
 
 	<unitPlacement territory="Crimea" 					unitType="Inf-Conscript" 	quantity="3" owner="USSR"/>
 
@@ -10724,11 +10771,11 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 
 	<unitPlacement territory="Irkutsk" 					unitType="Armor-Inf"		quantity="5" owner="USSR"/>
 
-	<unitPlacement territory="Siberia" 					unitType="Armor-Inf" 		quantity="5" owner="USSR"/>
-	<unitPlacement territory="Siberia" 					unitType="Anti-Tank" 		quantity="9" owner="USSR"/>
-	<unitPlacement territory="Siberia" 					unitType="Artillery" 		quantity="9" owner="USSR"/>
-	<unitPlacement territory="Siberia" 					unitType="Inf-Elite" 		quantity="9" owner="USSR"/>
-	<unitPlacement territory="Siberia" 					unitType="Inf-Trained" 		quantity="9" owner="USSR"/>
+	<unitPlacement territory="Komi" 					unitType="Armor-Inf" 		quantity="5" owner="USSR"/>
+	<unitPlacement territory="Komi" 					unitType="Anti-Tank" 		quantity="9" owner="USSR"/>
+	<unitPlacement territory="Komi" 					unitType="Artillery" 		quantity="9" owner="USSR"/>
+	<unitPlacement territory="Komi" 					unitType="Inf-Elite" 		quantity="9" owner="USSR"/>
+	<unitPlacement territory="Komi" 					unitType="Inf-Trained" 		quantity="9" owner="USSR"/>
 	<unitPlacement territory="Siberia" 					unitType="Fighter" 			quantity="9" owner="USSR"/>
 	<unitPlacement territory="Siberia" 					unitType="Bomber-Tac" 		quantity="9" owner="USSR"/>
 
@@ -10736,12 +10783,10 @@ placementAnyTerritory makes the AI place Factories given by isAI/xml, also appea
 	<unitPlacement territory="Omsk" 					unitType="Bomber-Tac" 		quantity="3" owner="USSR"/>
 	<unitPlacement territory="Omsk" 					unitType="Armor-Inf" 		quantity="5" owner="USSR"/>
 
-	<unitPlacement territory="Novosibirsk" 				unitType="Armor-Inf" 		quantity="3" owner="USSR"/>
-
 	<unitPlacement territory="Tomsk" 					unitType="Armor-Med" 		quantity="9" owner="USSR"/>
 	<unitPlacement territory="Tomsk" 					unitType="Anti-Tank" 		quantity="9" owner="USSR"/>
 	<unitPlacement territory="Tomsk" 					unitType="Artillery" 		quantity="9" owner="USSR"/>
-	<unitPlacement territory="Tomsk" 					unitType="Inf-Conscript" 	quantity="9" owner="USSR"/>
+	<unitPlacement territory="Tomsk" 					unitType="Inf-Conscript" 	quantity="6" owner="USSR"/>
 	<unitPlacement territory="Tomsk" 					unitType="Inf-Trained" 		quantity="9" owner="USSR"/>
 
 	<unitPlacement territory="Vladivostok" 				unitType="Lend-Lease-Depot" quantity="16" owner="USSR"/>
@@ -11168,12 +11213,12 @@ Allied-USSR   Allies cannot enter USSR and gives back TT to USSR
 	<property name="Triggered Victory" 		value="false" editable="true">			<boolean/>	</property>
 
 	<property name="Total Victory" 			value="true" editable="true">			<boolean/>	</property>
-	<property name="Axis Total Victory VCs" 		value="21" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 10 -->
-	<property name="Allies Total Victory VCs" 		value="21" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 19 -->
+	<property name="Axis Total Victory VCs" 		value="21" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 11 -->
+	<property name="Allies Total Victory VCs" 		value="21" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 18 -->
 
 	<property name="Projection of Power" 	value="false" editable="true">			<boolean/>	</property>
-	<property name="Allies Projection of Power VCs" value="20" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 10 -->
-	<property name="Axis Projection of Power VCs" 	value="20" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 19 -->
+	<property name="Allies Projection of Power VCs" value="20" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 11 -->
+	<property name="Axis Projection of Power VCs" 	value="20" editable="true">		<number min="20" max="29"/>	</property>		<!-- start 18 -->
 
 
 <!-- ======================================= BATTLE ROUNDS  =======================================  -->	

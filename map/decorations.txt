@@ -1,2 +1,4 @@
-# .png  (x.y)  (xx,yy)  (xxx,yyy) etc
-desert-nevada.png  (16153,2400)  
+# .png  (x,y)  (xx,yy)  (xxx,yyy) etc
+# eg. magic.png (1211,176) (1758,860) (355,1364) 
+desert.png  (16153,2400)
+
